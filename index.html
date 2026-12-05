@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Камера конфиденциальности</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-container">
+<img src="assets/images/fon.jpg" alt="Фон: цифровой щит безопасности" class="bg-image" loading="lazy" decoding="async">
+<div class="bg-overlay"></div>
+<div class="particles" id="particles"></div>
+
+<!-- СТАРТ -->
+<section class="screen active" id="screen-start">
+<div class="glass-card start-content">
+<div class="logo-wrapper"><img src="assets/images/logo.jpg" alt="Логотип: щит с замком" class="logo-img" loading="lazy" decoding="async"></div>
+<h1 class="main-title">Камера<br>конфиденциальности</h1>
+<p class="subtitle">Научись защищать свои данные в цифровом мире</p>
+<div class="stats-grid">
+<div class="stat-item"><span class="stat-val" id="best-score">0</span><span class="stat-lbl">Рекорд</span></div>
+<div class="stat-item"><span class="stat-val">25</span><span class="stat-lbl">Карточек</span></div>
+<div class="stat-item"><span class="stat-val">2</span><span class="stat-lbl">Режима</span></div>
+</div>
+<div class="mode-selector">
+<button class="mode-btn active" data-mode="normal"><span class="mode-text">Защитник</span><span class="mode-desc">Распредели данные за 120 сек</span></button>
+<button class="mode-btn" data-mode="reverse"><span class="mode-text">Мошенник</span><span class="mode-desc">Найди ценные данные за 60 сек</span></button>
+</div>
+<div class="start-buttons">
+<button class="btn-primary" id="btn-start">Начать игру</button>
+<button class="btn-secondary" id="btn-memo-start">Памятка</button>
+</div>
+</div>
+</section>
+
+<!-- ИГРА: ЗАЩИТНИК -->
+<section class="screen" id="screen-game">
+<header class="game-header glass-panel">
+<button class="btn-text" id="btn-back">← Назад</button>
+<div class="hud">
+<div class="hud-item"><span class="hud-lbl">Время</span><span class="hud-val timer" id="timer">120</span></div>
+<div class="hud-item"><span class="hud-lbl">Очки</span><span class="hud-val" id="score">0</span></div>
+<div class="hud-item"><span class="hud-lbl">Осталось</span><span class="hud-val" id="remaining">25</span></div>
+<div class="hud-item"><span class="hud-lbl">Ошибки</span><span class="hud-val err" id="mistakes">0</span></div>
+</div>
+</header>
+<div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+<div class="game-field">
+<div class="bins-row">
+<div class="bin glass-panel" data-type="public"><div class="bin-title">Публично</div><div class="bin-desc">Можно всем</div><div class="bin-counter">0</div></div>
+<div class="bin glass-panel" data-type="friends"><div class="bin-title">Друзья</div><div class="bin-desc">Только близким</div><div class="bin-counter">0</div></div>
+<div class="bin glass-panel" data-type="private"><div class="bin-title">Приватно</div><div class="bin-desc">Никому</div><div class="bin-counter">0</div></div>
+</div>
+<div class="cards-area glass-panel"><div class="area-label">Перетащи данные в корзину</div><div class="cards-grid" id="cards-grid"></div></div>
+</div>
+<div class="drag-clone" id="drag-clone"></div>
+</section>
+
+<!-- ИГРА: МОШЕННИК -->
+<section class="screen" id="screen-reverse">
+<header class="game-header glass-panel">
+<button class="btn-text" id="btn-back-reverse">← Назад</button>
+<div class="hud">
+<div class="hud-item"><span class="hud-lbl">Время</span><span class="hud-val timer" id="timer-r">60</span></div>
+<div class="hud-item"><span class="hud-lbl">Собрано</span><span class="hud-val" id="stolen">0</span></div>
+<div class="hud-item"><span class="hud-lbl">Ошибки</span><span class="hud-val err" id="mistakes-r">0</span></div>
+</div>
+</header>
+<div class="progress-bar"><div class="progress-fill" id="progress-fill-r"></div></div>
+<div class="game-field">
+<div class="bins-row reverse-bins">
+<div class="bin glass-panel" data-type="valuable"><div class="bin-title">Ценная информация</div><div class="bin-desc">Полезна мошеннику</div><div class="bin-counter">0</div></div>
+<div class="bin glass-panel" data-type="useless"><div class="bin-title">Не представляет интереса</div><div class="bin-desc">Не нужна мошеннику</div><div class="bin-counter">0</div></div>
+</div>
+<div class="cards-area glass-panel"><div class="area-label">Собери данные о персонаже</div><div class="cards-grid" id="reverse-cards-grid"></div></div>
+</div>
+<div class="drag-clone" id="drag-clone-r"></div>
+</section>
+
+<!-- РЕЗУЛЬТАТ -->
+<section class="screen" id="screen-result">
+<div class="glass-card result-content">
+<img src="assets/images/logo.jpg" alt="Щит безопасности" class="result-icon" loading="lazy" decoding="async">
+<h2 class="result-title" id="result-title">Игра окончена</h2>
+<div class="score-block"><span class="big-score" id="final-score">0</span><span class="max-score" id="max-score">/ 250</span></div>
+<p class="result-msg" id="result-message"></p>
+<div class="result-stats">
+<div class="rs-item"><span class="rs-val ok" id="stat-correct">0</span><span class="rs-lbl">Верно</span></div>
+<div class="rs-item"><span class="rs-val err" id="stat-wrong">0</span><span class="rs-lbl">Ошибок</span></div>
+<div class="rs-item"><span class="rs-val" id="stat-acc">0%</span><span class="rs-lbl">Точность</span></div>
+</div>
+<div class="action-buttons">
+<button class="btn-secondary" id="btn-profile">Мой цифровой профиль</button>
+<button class="btn-secondary" id="btn-review">Разбор ошибок</button>
+<button class="btn-primary" id="btn-restart">Заново</button>
+<button class="btn-secondary" id="btn-memo">Памятка</button>
+</div>
+</div>
+</section>
+
+<!-- ПРОФИЛЬ (НОВЫЙ ЭКРАН) -->
+<section class="screen" id="screen-profile">
+<div class="profile-layout">
+<button class="btn-close" id="btn-close-profile">✕</button>
+<h2 class="profile-title">Что говорит о тебе твой профиль</h2>
+<p class="profile-subtitle">Твой цифровой портрет на основе игры</p>
+
+<div class="profile-card">
+<div class="profile-avatar">
+<img src="assets/images/logo.jpg" alt="Аватар" class="avatar-img" loading="lazy" decoding="async">
+<div class="avatar-badge" id="profile-badge">Защитник</div>
+</div>
+<div class="profile-info">
+<h3 id="profile-name">Твой цифровой портрет</h3>
+<p id="profile-summary">Пройди игру, чтобы увидеть свой профиль.</p>
+</div>
+</div>
+
+<div class="profile-stats">
+<div class="pstat"><span class="pstat-val" id="profile-public">0</span><span class="pstat-lbl">Публичных данных</span></div>
+<div class="pstat"><span class="pstat-val" id="profile-friends">0</span><span class="pstat-lbl">Для друзей</span></div>
+<div class="pstat"><span class="pstat-val" id="profile-private">0</span><span class="pstat-lbl">Приватных</span></div>
+</div>
+
+<div class="profile-recommendations">
+<h3>Персональные рекомендации</h3>
+<ul id="profile-recs"></ul>
+</div>
+
+<button class="btn-primary full-width" id="btn-back-from-profile">← Вернуться к результату</button>
+</div>
+</section>
+
+<!-- РАЗБОР -->
+<section class="screen" id="screen-review">
+<div class="review-layout">
+<button class="btn-close" id="btn-close-review">✕</button>
+<div class="review-header"><h2>Анализ приватности</h2><div class="badge" id="mode-badge">Режим: Защитник</div></div>
+<div class="review-list" id="review-list"></div>
+<button class="btn-primary full-width" id="btn-back-res">← Вернуться к результату</button>
+</div>
+</section>
+
+<!-- ПАМЯТКА -->
+<section class="screen" id="screen-memo">
+<div class="memo-layout">
+<button class="btn-close" id="btn-close-memo">✕</button>
+<h2 class="memo-title">5 правил приватности</h2>
+<div class="rules-list">
+<div class="rule-item"><div class="rule-num">01</div><div class="rule-txt"><strong>Думай перед публикацией.</strong>Всё, что попало в интернет, остаётся там навсегда.</div></div>
+<div class="rule-item"><div class="rule-num">02</div><div class="rule-txt"><strong>Не делись личными данными.</strong>Адрес, телефон, школа, расписание — приманка для мошенников.</div></div>
+<div class="rule-item"><div class="rule-num">03</div><div class="rule-txt"><strong>Проверяй настройки приватности.</strong>Раз в месяц смотри, кто видит твои посты.</div></div>
+<div class="rule-item"><div class="rule-num">04</div><div class="rule-txt"><strong>Осторожно с геолокацией.</strong>Не публикуй геометку в реальном времени.</div></div>
+<div class="rule-item"><div class="rule-num">05</div><div class="rule-txt"><strong>Доверяй только близким.</strong>Секреты и переписки — лишь реальным друзьям.</div></div>
+</div>
+<div class="help-block"><h3>Если нужна помощь</h3><p>Телефон доверия для детей и подростков:</p><a href="tel:88002000122" class="help-phone">8-800-2000-122</a><p class="help-note">Бесплатно, анонимно, круглосуточно</p></div>
+<button class="btn-primary full-width" id="btn-back-memo">← Вернуться</button>
+</div>
+</section>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
